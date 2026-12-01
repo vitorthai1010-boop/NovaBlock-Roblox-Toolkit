@@ -19,17 +19,27 @@ local SUFFIXES = {
 }
 
 function FormatNumber.Compact(value, decimalPlaces)
-    assert(type(value) == "number", "value must be a number")
+    assert(
+        type(value) == "number" and value == value and math.abs(value) < math.huge,
+        "value must be a finite number"
+    )
 
     decimalPlaces = decimalPlaces or 1
-    assert(type(decimalPlaces) == "number" and decimalPlaces >= 0, "decimalPlaces must be a non-negative number")
+    assert(
+        type(decimalPlaces) == "number"
+            and decimalPlaces == decimalPlaces
+            and decimalPlaces >= 0
+            and decimalPlaces <= 10
+            and decimalPlaces % 1 == 0,
+        "decimalPlaces must be an integer between 0 and 10"
+    )
 
     local absoluteValue = math.abs(value)
 
     for _, entry in ipairs(SUFFIXES) do
         if absoluteValue >= entry.threshold then
             local scaled = value / entry.threshold
-            local formatted = string.format("%." .. math.floor(decimalPlaces) .. "f", scaled)
+            local formatted = string.format("%." .. decimalPlaces .. "f", scaled)
             formatted = formatted:gsub("(%..-)0+$", "%1"):gsub("%.$", "")
             return formatted .. entry.suffix
         end
