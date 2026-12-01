@@ -10,6 +10,8 @@
 - `Clear(owner, key?)`: clears one key or all keys for an owner.
 - `ClearAll()`: clears every cooldown.
 
+The owner must be a Roblox Instance, string, or finite number. Keys must be non-empty strings. Durations must be finite, non-negative numbers. The module uses `os.clock()` for elapsed-time measurement. Remember to clear owner entries when they are no longer needed, especially when using long-lived string or number identifiers.
+
 ## Signal
 
 `Signal.new()` creates a BindableEvent-backed signal.
@@ -29,8 +31,12 @@ Signal is for communication within the same server or client execution context. 
 - `Add(itemId, amount?)`: adds a positive integer quantity.
 - `Remove(itemId, amount?)`: removes quantity if enough exists; returns success and remaining quantity.
 - `GetAmount(itemId)`: returns the current quantity.
-- `Has(itemId, amount?)`: checks whether the requested quantity exists.
+- `Has(itemId, amount?)`: checks whether the requested quantity exists. The amount must be a non-negative integer.
 - `GetItems()`: returns a shallow copy of the item map.
 - `Clear()`: removes all items.
 
-Inventory does not persist data or validate item definitions.
+Item IDs must be non-empty strings. Inventory does not persist data, enforce capacity, or validate item definitions.
+
+## Status
+
+These APIs are initial implementations. They have not yet been verified in Roblox Studio, and may change as the toolkit develops.
