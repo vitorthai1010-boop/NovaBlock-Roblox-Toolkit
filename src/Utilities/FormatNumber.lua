@@ -30,7 +30,7 @@ function FormatNumber.Compact(value, decimalPlaces)
         if absoluteValue >= entry.threshold then
             local scaled = value / entry.threshold
             local formatted = string.format("%." .. math.floor(decimalPlaces) .. "f", scaled)
-            formatted = formatted:gsub("%.?0+$", "")
+            formatted = formatted:gsub("(%..-)0+$", "%1"):gsub("%.$", "")
             return formatted .. entry.suffix
         end
     end
