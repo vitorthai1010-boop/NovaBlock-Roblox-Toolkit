@@ -1,5 +1,10 @@
 # Utilities
 
-This folder contains general-purpose helper modules for common tasks such as formatting, table operations, and validation.
+Small, focused helpers for common Luau tasks.
 
-Utilities should avoid depending on a specific game unless that dependency is clearly documented.
+| Utility | Purpose |
+|---|---|
+| [FormatNumber](FormatNumber.lua) | Compact number labels using K, M, B, and T |
+| [TableUtils](TableUtils.lua) | Table copying, counting, value lookup, and key collection |
+
+See [Utilities API](../../docs/Utilities.md).
