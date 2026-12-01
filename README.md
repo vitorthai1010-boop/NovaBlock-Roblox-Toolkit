@@ -32,6 +32,17 @@ tests/           Test plans and automated tests where supported
 | Component | Location | Status |
 |---|---|---|
 | Cooldown | `src/Modules/Cooldown.lua` | Initial implementation |
+| FormatNumber | `src/Utilities/FormatNumber.lua` | Initial implementation |
+| TableUtils | `src/Utilities/TableUtils.lua` | Initial implementation |
+
+## Examples
+
+Runnable starting points are available in `examples/`:
+
+- `FormatNumberExample.server.lua`
+- `TableUtilsExample.server.lua`
+
+See the setup comments at the top of each example. These examples have not yet been verified in Roblox Studio.
 
 ## Getting started
 
