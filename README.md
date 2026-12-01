@@ -76,6 +76,14 @@ The `examples/` folder includes examples for Cooldown, FormatNumber, TableUtils,
 
 **Early development / pre-1.0.** APIs and folder organization may evolve. A component should only be described as tested after it has been run in Roblox Studio and its results recorded.
 
+## Project planning
+
+- [Roadmap](ROADMAP.md)
+- [Changelog](CHANGELOG.md)
+- [Security policy](SECURITY.md)
+
+GitHub issue and pull request templates are available under `.github/`.
+
 ## Contributing
 
 Bug reports, suggestions, and contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md).
