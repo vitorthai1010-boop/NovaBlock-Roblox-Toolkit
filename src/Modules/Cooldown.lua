@@ -23,21 +23,40 @@ function Cooldown.new()
 end
 
 local function getOwnerKey(owner)
-    if typeof(owner) == "Instance" then
-        return owner
+    local ownerType = typeof(owner)
+    assert(
+        ownerType == "Instance" or type(owner) == "string" or type(owner) == "number",
+        "owner must be an Instance, string, or number"
+    )
+
+    if type(owner) == "number" then
+        assert(owner == owner and math.abs(owner) < math.huge, "owner number must be finite")
     end
 
-    return tostring(owner)
+    -- Keep the original key type so values such as 1 and "1" cannot collide.
+    return owner
+end
+
+local function validateKey(key)
+    assert(type(key) == "string" and key ~= "", "Cooldown key must be a non-empty string")
+end
+
+local function validateDuration(duration)
+    assert(
+        type(duration) == "number"
+            and duration == duration
+            and duration >= 0
+            and duration < math.huge,
+        "Duration must be a finite, non-negative number"
+    )
 end
 
 function Cooldown:Start(owner, key, duration)
-    assert(owner ~= nil, "Cooldown owner is required")
-    assert(type(key) == "string", "Cooldown key must be a string")
-    assert(type(duration) == "number" and duration >= 0, "Duration must be a non-negative number")
-
     local ownerKey = getOwnerKey(owner)
-    local now = os.clock()
+    validateKey(key)
+    validateDuration(duration)
 
+    local now = os.clock()
     self._cooldowns[ownerKey] = self._cooldowns[ownerKey] or {}
 
     local expiresAt = self._cooldowns[ownerKey][key]
@@ -50,7 +69,10 @@ function Cooldown:Start(owner, key, duration)
 end
 
 function Cooldown:IsOnCooldown(owner, key)
-    local ownerCooldowns = self._cooldowns[getOwnerKey(owner)]
+    local ownerKey = getOwnerKey(owner)
+    validateKey(key)
+
+    local ownerCooldowns = self._cooldowns[ownerKey]
     if not ownerCooldowns then
         return false
     end
@@ -62,6 +84,9 @@ function Cooldown:IsOnCooldown(owner, key)
 
     if expiresAt <= os.clock() then
         ownerCooldowns[key] = nil
+        if next(ownerCooldowns) == nil then
+            self._cooldowns[ownerKey] = nil
+        end
         return false
     end
 
@@ -69,7 +94,10 @@ function Cooldown:IsOnCooldown(owner, key)
 end
 
 function Cooldown:GetRemaining(owner, key)
-    local ownerCooldowns = self._cooldowns[getOwnerKey(owner)]
+    local ownerKey = getOwnerKey(owner)
+    validateKey(key)
+
+    local ownerCooldowns = self._cooldowns[ownerKey]
     if not ownerCooldowns or not ownerCooldowns[key] then
         return 0
     end
@@ -77,6 +105,9 @@ function Cooldown:GetRemaining(owner, key)
     local remaining = ownerCooldowns[key] - os.clock()
     if remaining <= 0 then
         ownerCooldowns[key] = nil
+        if next(ownerCooldowns) == nil then
+            self._cooldowns[ownerKey] = nil
+        end
         return 0
     end
 
@@ -84,20 +115,21 @@ function Cooldown:GetRemaining(owner, key)
 end
 
 function Cooldown:Clear(owner, key)
-    local ownerCooldowns = self._cooldowns[getOwnerKey(owner)]
+    local ownerKey = getOwnerKey(owner)
+    local ownerCooldowns = self._cooldowns[ownerKey]
     if not ownerCooldowns then
         return
     end
 
-    if key then
-        assert(type(key) == "string", "Cooldown key must be a string")
+    if key ~= nil then
+        validateKey(key)
         ownerCooldowns[key] = nil
 
         if next(ownerCooldowns) == nil then
-            self._cooldowns[getOwnerKey(owner)] = nil
+            self._cooldowns[ownerKey] = nil
         end
     else
-        self._cooldowns[getOwnerKey(owner)] = nil
+        self._cooldowns[ownerKey] = nil
     end
 end
 
