@@ -30,4 +30,5 @@ for _, key in ipairs(TableUtils.Keys(original)) do
 end
 
 -- A deep copy has its own nested Inventory table.
-print("Nested tables are separate:", original.Inventory ~= deepCopy.Inventory)
+print("Shallow copy shares nested table:", original.Inventory == shallowCopy.Inventory)
+print("Deep copy has a separate nested table:", original.Inventory ~= deepCopy.Inventory)
