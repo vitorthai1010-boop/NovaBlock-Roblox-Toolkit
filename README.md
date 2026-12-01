@@ -1,47 +1,56 @@
 # NovaBlock Roblox Toolkit
 
-Open-source, reusable tools and systems for Roblox game development, maintained by **NovaBlock Studios**.
+Open-source tools, reusable modules, and development systems for Roblox experiences, maintained by **NovaBlock Studios**.
 
-## Goals
+## Purpose
 
-- Provide reusable Luau modules and gameplay systems.
-- Keep code readable, modular, and easy to adapt.
-- Include practical examples and clear documentation.
-- Support iterative development and community contributions.
+NovaBlock Roblox Toolkit aims to make Roblox game development more organized and accessible by providing reusable Luau code, practical examples, and clear documentation.
+
+## Project principles
+
+- **Reusable:** build components that can be used across different Roblox experiences.
+- **Maintainable:** keep code modular, readable, and easy to extend.
+- **Documented:** explain what each tool does and how to use it.
+- **Practical:** include examples that demonstrate real use cases.
+- **Roblox-focused:** design for Roblox Studio and the Luau environment.
 
 ## Repository structure
 
-| Directory | Purpose |
-| --- | --- |
-| `src/Modules` | Small, reusable Luau modules |
-| `src/Systems` | Larger gameplay systems and service-level logic |
-| `src/Utilities` | General-purpose helper functions |
-| `src/UI` | Reusable interface components and UI helpers |
-| `examples` | Demonstrations showing how to use toolkit features |
-| `docs` | Installation, API, and usage documentation |
-| `tests` | Test plans and automated tests where practical |
+```text
+src/
+  Modules/       Reusable ModuleScripts
+  Systems/       Larger gameplay and framework systems
+  Utilities/     Small helper functions
+  UI/            Reusable interface components
+examples/        Demonstrations and sample implementations
+docs/            Guides and API documentation
+tests/           Test plans and automated tests where supported
+```
 
-## Current modules
+## Current contents
 
-- **Cooldown** — reusable cooldown manager with per-owner and per-action tracking.
+| Component | Location | Status |
+|---|---|---|
+| Cooldown | `src/Modules/Cooldown.lua` | Initial implementation |
 
 ## Getting started
 
-1. Browse the folders under `src`.
-2. Read the relevant example and documentation before integrating a module.
-3. Copy the required ModuleScript into your Roblox experience, or adapt the source to your project.
-4. Test changes in Roblox Studio before using them in a published experience.
+1. Browse the `src` directory and choose a module.
+2. Add the module to your Roblox experience as a `ModuleScript`.
+3. Require it from a Script or LocalScript as appropriate.
+4. Read the module documentation and examples before integrating it into a live experience.
 
-> The toolkit is under active development. APIs and folder contents may change before a stable release.
+## Compatibility
 
-## Requirements
+The toolkit is written for Roblox and Luau. Each component should document any server-side, client-side, or shared-runtime requirements. Compatibility should be verified in Roblox Studio before production use.
 
-- Roblox Studio
-- Luau / Roblox scripting environment
+## Project status
+
+This project is in its early development stage. APIs and folder organization may evolve as the toolkit grows.
 
 ## Contributing
 
-Contributions, bug reports, and suggestions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
+Suggestions, bug reports, and contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before submitting changes.
 
 ## License
 
