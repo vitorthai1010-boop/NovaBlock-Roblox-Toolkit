@@ -8,10 +8,10 @@ Location: `src/Utilities/FormatNumber.lua`
 
 ### `FormatNumber.Compact(value, decimalPlaces?)`
 
-Converts a number to a compact label using K, M, B, or T suffixes.
+Converts a finite number to a compact label using K, M, B, or T suffixes.
 
-- `value` (number): value to format.
-- `decimalPlaces` (number, optional): decimal places to display; defaults to 1.
+- `value` (number): finite value to format; NaN and positive or negative infinity are rejected.
+- `decimalPlaces` (number, optional): integer from 0 to 10; defaults to 1.
 
 Examples:
 
